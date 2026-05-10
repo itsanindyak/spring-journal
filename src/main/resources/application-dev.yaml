@@ -1,0 +1,19 @@
+#command line >>> application.properties >>> application.yaml
+spring:
+  data:
+    mongodb:
+      uri: mongodb+srv://springuser:springpass@cluster0.i67ivtg.mongodb.net/journaldb?retryWrites=true&w=majority
+      database: journaldb
+      auto-index-creation: true
+
+
+server:
+  port: 6001
+  servlet:
+    context-path: /api
+
+
+quote:
+  api:
+    url: https://api.api-ninjas.com/v2/quotes?categories=love
+    key: cF8bopHObFHJUtm88FKJGw6dX6A3wGcnUB1odHo7

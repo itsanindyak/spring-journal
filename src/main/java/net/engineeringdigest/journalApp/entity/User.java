@@ -28,6 +28,9 @@ public class User {
     @NonNull
     private  String password;
 
+    @NonNull
+    private List<String> role;
+
     @DBRef
     private List<JournalEntity> journalEntities = new ArrayList<>();
 

@@ -6,6 +6,8 @@ import net.engineeringdigest.journalApp.service.UserService;
 import org.bson.types.ObjectId;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,52 +26,21 @@ public class UserController {
     }
 
 
-    @PostMapping
-    public ResponseEntity<?> createUser(@RequestBody User user) {
-        try{
-            userService.saveEntry(user);
+    @PutMapping
+    public ResponseEntity<?> updateUser(@RequestBody User user){
 
-            return new ResponseEntity<>(user,HttpStatus.CREATED);
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        }catch (Exception e){
+        String username = authentication.getName();
 
-            if (e.getMessage().contains("E11000")) {
+        User existingUser = userService.findByUsername(username);
 
-                return new ResponseEntity<>(
-                        "username already exists",
-                        HttpStatus.CONFLICT
-                );
-            }
-
-            return new ResponseEntity<>(
-                    e.getMessage(),
-                    HttpStatus.INTERNAL_SERVER_ERROR
-            );
-        }
-
-    }
-
-    @GetMapping
-    public List<User> getAll(){
-
-        return userService.getAll();
-
-    }
-
-    @PutMapping("{id}")
-    public ResponseEntity<?> updateUser(@RequestBody User user,@PathVariable ObjectId id){
-
-        Optional<User> userInDb = userService.getByID(id);
-
-        if(userInDb.isEmpty()
-        ){
+        if(existingUser == null){
             return new ResponseEntity<>(
                     "user not found",
                     HttpStatus.NOT_FOUND
             );
         }
-
-        User existingUser = userInDb.get();
 
         if(StringUtils.hasText(user.getUsername())) {
             existingUser.setUsername(user.getUsername());
@@ -80,7 +51,7 @@ public class UserController {
         }
 
         try {
-            userService.saveEntry(userInDb.get());
+            userService.saveEntry(existingUser);
 
             return new ResponseEntity<>("userdata updated successfully",HttpStatus.OK);
         }catch (DuplicateKeyException e){
@@ -104,22 +75,27 @@ public class UserController {
 
     }
 
-    @DeleteMapping("{id}")
-    public ResponseEntity<?> deleteByID(@PathVariable ObjectId id){
+    @DeleteMapping
+    public ResponseEntity<?> delete(@PathVariable ObjectId id){
 
-        if(userService.
-                getByID(id)
-                .isEmpty()
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        String username = authentication.getName();
+
+        User existingUser = userService.findByUsername(username);
+
+        if( existingUser == null
         ){
             return new ResponseEntity<>(
                     "user not found",
                     HttpStatus.NOT_FOUND
             );
         }
-        userService.deleteByID(id);
+
+        userService.deleteByID(existingUser.getId());
 
         return new ResponseEntity<>(
-                "user deleted succesfully",
+                "user deleted successfully",
                 HttpStatus.OK
         );
     }
