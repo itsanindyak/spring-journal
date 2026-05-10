@@ -25,6 +25,12 @@ public class User {
     @NonNull
     private String username;
 
+
+    private String email;
+
+    @NonNull
+    private Boolean sentimentAnalysis;
+
     @NonNull
     private  String password;
 
