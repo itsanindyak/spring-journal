@@ -2,6 +2,7 @@ package net.engineeringdigest.journalApp.service;
 
 import net.engineeringdigest.journalApp.api.Response.QuotesResponse;
 import net.engineeringdigest.journalApp.cache.AppCache;
+import net.engineeringdigest.journalApp.config.AppConfig;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
@@ -18,8 +19,8 @@ public class QuoteService {
     private final RestTemplate restTemplate;
     private final AppCache appCache;
 
-    public QuoteService(AppCache appCache) {
-        this.restTemplate = new RestTemplate();
+    public QuoteService(AppCache appCache,RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
         this.appCache = appCache;
     }
 

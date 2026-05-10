@@ -1,15 +1,17 @@
 #command line >>> application.properties >>> application.yaml
 spring:
+  redis:
+    url: ${REDIS_URL}
   data:
     mongodb:
-      uri: mongodb+srv://springuser:springpass@cluster0.i67ivtg.mongodb.net/journaldb?retryWrites=true&w=majority
-      database: journaldb
+      uri: ${MONGO_URL}
+      database: ${MONGO_DATABASE}
       auto-index-creation: true
   mail:
     host: smtp.gmail.com
     port: 587
     username: ank.1coder@gmail.com
-    password: pqsy xxxx pofd xxxx
+    password: ${SMTP_PASS}
     properties:
       mail:
         smtp:
@@ -17,10 +19,8 @@ spring:
           starttls:
               enable: true
 
-
-
 server:
-  port: 6001
+  port: ${PORT}
   servlet:
     context-path: /api
 
@@ -28,4 +28,4 @@ server:
 quote:
   api:
     url: https://api.api-ninjas.com/v2/quotes?categories=love
-    key: cF8bopHObFHJUtm88FKJGw6dX6A3wGcnUB1odHo7
+    key: ${QUOTES_KEY}
