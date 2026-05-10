@@ -5,6 +5,18 @@ spring:
       uri: mongodb+srv://springuser:springpass@cluster0.i67ivtg.mongodb.net/journaldb?retryWrites=true&w=majority
       database: journaldb
       auto-index-creation: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ank.1coder@gmail.com
+    password: pqsy xxxx pofd xxxx
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+              enable: true
+
 
 
 server:
